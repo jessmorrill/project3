@@ -1,0 +1,31 @@
+name: project3
+services:
+  nginx:
+    image: YOUR_DOCKERHUB_USERNAME/nginx:YOUR_SHA
+    container_name: nginx
+    ports: ["80:80"]
+    depends_on: [frontend, dotnet-api, go-api, go-api-2]
+    networks: [app-net]
+  dotnet-api:
+    image: YOUR_DOCKERHUB_USERNAME/dotnet-api:YOUR_SHA
+    container_name: dotnet-api
+    networks: [app-net]
+  go-api:
+    image: YOUR_DOCKERHUB_USERNAME/go-api:YOUR_SHA
+    container_name: go-api
+    networks: [app-net]
+  go-api-2:
+    image: YOUR_DOCKERHUB_USERNAME/go-api:YOUR_SHA
+    container_name: go-api-2
+    networks: [app-net]
+  frontend:
+    image: YOUR_DOCKERHUB_USERNAME/frontend:YOUR_SHA
+    container_name: frontend
+    environment:
+      DOTNET_API_URL: http://dotnet-api:8080
+      GO_API_URL: http://go-api:9090
+    networks: [app-net]
+
+networks:
+  app-net:
+    name: project3-net
