@@ -24,6 +24,10 @@ services:
       GO_API_URL: http://go-api:9090
     depends_on: [dotnet-api, go-api]
     networks: [app-net]
+  go-api-2:
+    build: ./go-api
+    container_name: go-api-2
+    networks: [app-net]
 
 networks:
   app-net:
